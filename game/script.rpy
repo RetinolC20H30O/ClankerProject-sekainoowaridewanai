@@ -7,6 +7,7 @@ define wtf = Character("???")
 define ai = Character("Inori")
 define anc = Character("Announcement")
 define mc = Character("Akira Satou")
+define car = Character("Driver")
 
 default preferences.text_cps = 45
 
@@ -49,6 +50,9 @@ label start:
 
     scene black
     with dissolve
+    
+    call chapter_card("Prologue", "One Year Before")
+
     # Show a background. This uses a placeholder by default, but you can
     # add a file (named either "bg wtf.png" or "bg wtf.jpg") to the
     scene black with fade
@@ -83,14 +87,15 @@ label start:
     wtf "I am thankful for my creation, Satou-sama."
     wtf "..."
     wtf "Please, take your time."
-    scene black with fade
-    pause 0.5
+    #Cpt1
+    scene black
+    call chapter_card ("Chapter I", "One Year After")
     show text "2037" at truecenter with dissolve
     pause 1.0
     hide text with dissolve
     pause 0.5
 
-    scene bg train
+    scene train_2
     play music "audio/Satou_maintheme.ogg"
     anc "{cps=20}This is a local train bound for Nanishima, the next stop is Baguette."
     "My name's Akira Satou. I've lived in this small, weird-named town for as long as i can remember"
@@ -111,7 +116,23 @@ label start:
     mc "From now, you'll just be Inori."
     ai "Inori?"
     mc "Inori from the verb {i}Inoru{/i}, means 'to wish'"
-    ai "How lovely!"
+    ai "Noted."
+    "A taxi stopped infront of the station."
+    mc "Look, a cab! Perfect!"
+    "I open the door to the cab."
+    mc "Baguette, please,"
+    stop music fadeout 0.5
+    "The driver went silent."
+    car "Sorry kid, I can't go there. Place is closed."
+    mc "What? Whatdoyamean?"
+    car "I just... I can't take you there kid. Sorry."
+    mc "Oh, thank you anyway..."
+    "I closed the door"
+    ai "What is going on...?"
+    mc "I don't know... but the bigger problem seems to be that we have to walk there."
+    ai "WE'RE GOING TO {i}WHAT!?{/i}"
+    scene black with fade
+    pause 0.5
     # This ends the game.
 
     return
