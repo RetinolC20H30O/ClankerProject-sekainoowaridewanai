@@ -1,9 +1,11 @@
-renpy.solid
-renpy.alpha renpy.texture
-renpy.texture
-renpy.geometry renpy.texture
-renpy.alpha renpy.geometry renpy.texture
-renpy.ftl
-renpy.dissolve renpy.dissolve
-renpy.geometry renpy.solid
-renpy.dissolve renpy.geometry
+renpy.ftl
+renpy.dissolve renpy.geometry
+renpy.dissolve renpy.dissolve
+renpy.blur renpy.geometry
+renpy.alpha renpy.geometry renpy.texture
+renpy.texture
+renpy.geometry renpy.texture
+renpy.solid
+renpy.blur renpy.blur
+renpy.alpha renpy.texture
+renpy.geometry renpy.solid

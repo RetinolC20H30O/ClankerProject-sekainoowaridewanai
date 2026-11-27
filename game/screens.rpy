@@ -1155,6 +1155,8 @@ screen confirm(message, yes_action, no_action):
 
     ## Ensure other screens do not get input while this screen is displayed.
     modal True
+    on "show" action Function(renpy.show_layer_at, bg_blur, layer="master")
+    on "hide" action Function(renpy.show_layer_at, [], layer="master")
 
     zorder 200
 
@@ -1199,13 +1201,17 @@ style confirm_frame:
 style confirm_prompt_text:
     textalign 0.5
     layout "subtitle"
-
+    color "#ffffff"
+    outlines [ (2, "#000000aa", 0, 0)]
 style confirm_button:
     properties gui.button_properties("confirm_button")
 
 style confirm_button_text:
     properties gui.text_properties("confirm_button")
-
+    idle_color "#ffffff"
+    hover_color "#ffd54f"
+    insensitive_color "#888888"
+    outlines [ (2, "#000000aa", 0, 0)]
 
 ## Skip indicator screen #######################################################
 ##
