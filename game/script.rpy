@@ -78,12 +78,6 @@ label start:
     scene bg wtf
     with fade
 
-    # This shows a character sprite. A placeholder is used, but you can
-    # replace it by adding a file named "eileen happy.png" to the images
-    # directory.
-
-    # These display lines of dialogue.
-
     wtf "I am thankful for my creation, Satou-sama."
     wtf "..."
     wtf "Please, take your time."
@@ -129,10 +123,21 @@ label start:
     mc "Oh, thank you anyway..."
     "I closed the door"
     ai "What is going on...?"
-    mc "I don't know... but the bigger problem seems to be that we have to walk there."
+    mc "I don't know... but the bigger problem seems to be that we have to walk there, along the road."
+    play music "audio/what_could_go_wrong_rework.ogg" fadein 0.5
     ai "WE'RE GOING TO {i}WHAT!?{/i}"
-    scene black with fade
-    pause 0.5
+    scene black with blinds
+    ai "ARRRGRGGGRG THIS IS SO EXHAUSTING"
+    mc "Hey it’s not my fault that we had to walk."
+    ai "Then whose fault is it!?"
+    mc "Idunno dont ask me."
+    ai "WHAT DO YOU MEAN YOU DON’T KNOW."
+    mc "WHAT ANSWER DID YOU EXPECT."
+    scene baguette_ruin with blinds
+    ai "Finally, we're here."
+    stop music fadeout 0.5
+    mc "But... It looks weird..."
+    ai "It's..."
     # This ends the game.
 
     return
