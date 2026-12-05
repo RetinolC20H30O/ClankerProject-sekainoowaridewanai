@@ -133,11 +133,16 @@ label start:
     mc "Idunno dont ask me."
     ai "WHAT DO YOU MEAN YOU DON’T KNOW."
     mc "WHAT ANSWER DID YOU EXPECT."
-    scene baguette_ruin with blinds
+    scene ruincitycolor with blinds
     ai "Finally, we're here."
     stop music fadeout 0.5
     mc "But... It looks weird..."
     ai "It's..."
+    mc "Destroyed..."
+    "I was stunned"
+    "How did this happen?"
+    "Who did this?"
+    "I have so many questions"
     # This ends the game.
 
     return
