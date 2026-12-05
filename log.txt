@@ -1,32 +1,32 @@
-2026-12-05 15:36:23 UTC
+2026-12-05 15:54:32 UTC
 Linux-6.18.63-3-MANJARO-x86_64-with-glibc2.44
 Ren'Py 8.5.3.26051504
 
-Early init took 64 ms
-Loading error handling took 22 ms
-Loading script took 199 ms
-Loading save slot metadata took 31 ms
+Early init took 60 ms
+Loading error handling took 42 ms
+Loading script took 956 ms
+Loading save slot metadata took 27 ms
 Loading persistent took 0 ms
-Running init code took 49 ms
-Loading analysis data took 5 ms
-Analyze and compile ATL took 2 ms
+Running init code took 95 ms
+Loading analysis data took 4 ms
+Analyze and compile ATL took 1 ms
 Reloading save slot metadata took 5 ms
 Backing up script files to '/home/vitamina/.renpy/backups/ProjectSekainowaridewanai':
-Dump and make backups took 48 ms
+Dump and make backups took 45 ms
 Cleaning cache took 0 ms
 Making clean stores took 0 ms
-Initial gc took 44 ms
+Initial gc took 43 ms
 DPI scale factor: 1.000000
 Creating interface object took 0 ms
 Init translation took 0 ms
 Cleaning stores took 0 ms
 Load screen analysis took 0 ms
 Analyze screens took 12 ms
-Save screen analysis took 16 ms
+Save screen analysis took 14 ms
 Save pyanalysis took 0 ms
-Save bytecode took 32 ms
+Save bytecode took 31 ms
 Running _start took 1 ms
-Interface start took 456 ms
+Interface start took 376 ms
 
 Initializing gl2 renderer:
 primary display bounds: (0, 0, 1920, 1080)
@@ -38,154 +38,7 @@ Version: '4.6 (Compatibility Profile) Mesa 26.2.7-arch1.1'
 Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 1920, 'current_h': 1080, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
 Screen sizes: virtual=(1920, 1080) physical=(1127, 634) drawable=(1127, 634)
 Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 5 ms
-Loading error handling took 16 ms
-Loading script took 168 ms
-Loading save slot metadata took 19 ms
-Loading persistent took 0 ms
-Running init code took 44 ms
-Loading analysis data took 4 ms
-Analyze and compile ATL took 2 ms
-Reloading save slot metadata took 5 ms
-Backing up script files to '/home/vitamina/.renpy/backups/ProjectSekainowaridewanai':
-Dump and make backups took 48 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 66 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
 Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 14 ms
-Save screen analysis took 16 ms
-Save pyanalysis took 0 ms
-Save bytecode took 0 ms
-Running _start took 2 ms
-Interface start took 313 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1920, 1080)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Intel'
-Renderer: 'Mesa Intel(R) HD Graphics 520 (SKL GT2)'
-Version: '4.6 (Compatibility Profile) Mesa 26.2.7-arch1.1'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 1920, 'current_h': 1080, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(1127, 634) drawable=(1127, 634)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 5 ms
-Loading error handling took 7 ms
-Loading script took 192 ms
-Loading save slot metadata took 14 ms
-Loading persistent took 0 ms
-Running init code took 42 ms
-Loading analysis data took 15 ms
-Analyze and compile ATL took 2 ms
-Reloading save slot metadata took 7 ms
-Backing up script files to '/home/vitamina/.renpy/backups/ProjectSekainowaridewanai':
-Dump and make backups took 56 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 69 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 15 ms
-Save screen analysis took 16 ms
-Save pyanalysis took 0 ms
-Save bytecode took 0 ms
-Running _start took 1 ms
-Interface start took 333 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1920, 1080)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Intel'
-Renderer: 'Mesa Intel(R) HD Graphics 520 (SKL GT2)'
-Version: '4.6 (Compatibility Profile) Mesa 26.2.7-arch1.1'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 1920, 'current_h': 1080, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(1127, 634) drawable=(1127, 634)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 5 ms
-Loading error handling took 8 ms
-Loading script took 79 ms
-Loading save slot metadata took 13 ms
-Loading persistent took 0 ms
-Running init code took 35 ms
-Loading analysis data took 4 ms
-Analyze and compile ATL took 2 ms
-Reloading save slot metadata took 6 ms
-Dump and make backups took 54 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 68 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 27 ms
-Analyze screens took 1 ms
-Save screen analysis took 0 ms
-Save pyanalysis took 0 ms
-Save bytecode took 0 ms
-Running _start took 1 ms
-Interface start took 344 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1920, 1080)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Intel'
-Renderer: 'Mesa Intel(R) HD Graphics 520 (SKL GT2)'
-Version: '4.6 (Compatibility Profile) Mesa 26.2.7-arch1.1'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 1920, 'current_h': 1080, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(1127, 634) drawable=(1127, 634)
-Maximum texture size: 4096x4096
-Resetting cache.
-Early init took 6 ms
-Loading error handling took 8 ms
-Loading script took 324 ms
-Loading save slot metadata took 22 ms
-Loading persistent took 0 ms
-Running init code took 57 ms
-Loading analysis data took 21 ms
-Analyze and compile ATL took 3 ms
-Reloading save slot metadata took 12 ms
-Backing up script files to '/home/vitamina/.renpy/backups/ProjectSekainowaridewanai':
-Dump and make backups took 89 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 87 ms
-DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 16 ms
-Save screen analysis took 16 ms
-Save pyanalysis took 0 ms
-Save bytecode took 0 ms
-Running _start took 2 ms
-Interface start took 331 ms
-
-Initializing gl2 renderer:
-primary display bounds: (0, 0, 1920, 1080)
-swap interval: 1 frames
-Windowed mode.
-Vendor: 'Intel'
-Renderer: 'Mesa Intel(R) HD Graphics 520 (SKL GT2)'
-Version: '4.6 (Compatibility Profile) Mesa 26.2.7-arch1.1'
-Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 1920, 'current_h': 1080, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(1127, 634) drawable=(1127, 634)
-Maximum texture size: 4096x4096
-Cleaning stores took 1 ms
-Load screen analysis took 73 ms
+Load screen analysis took 34 ms
 Analyze screens took 0 ms
-Running _start took 1 ms
+Running _start took 3 ms

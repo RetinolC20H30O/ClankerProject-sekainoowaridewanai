@@ -75,7 +75,7 @@ label start:
     pause 1.0
     hide text with dissolve
     pause 0.5
-    scene bg wtf
+    scene bg_wtf
     with fade
 
     wtf "I am thankful for my creation, Satou-sama."
