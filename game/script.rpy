@@ -52,9 +52,7 @@ label start:
     with dissolve
     
     call chapter_card("Prologue", "One Year Before")
-
-    # Show a background. This uses a placeholder by default, but you can
-    # add a file (named either "bg wtf.png" or "bg wtf.jpg") to the
+#prolouge
     scene black with fade
     "In this era, artificial intelligence is a highly profitable section in the startup world."
     "All the new companies around the world are developing their own artificial intelligence."
@@ -81,7 +79,7 @@ label start:
     wtf "I am thankful for my creation, Satou-sama."
     wtf "..."
     wtf "Please, take your time."
-    #Cpt1
+#Cpt1
     scene black
     call chapter_card ("Chapter I", "One Year After")
     show text "2037" at truecenter with dissolve

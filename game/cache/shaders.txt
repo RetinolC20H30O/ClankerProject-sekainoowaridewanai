@@ -1,15 +1,15 @@
-renpy.blur renpy.geometry
-renpy.alpha renpy.geometry renpy.texture
-renpy.geometry renpy.matrixcolor renpy.texture
-renpy.ftl
 renpy.matrixcolor renpy.texture
-renpy.dissolve renpy.geometry
-renpy.geometry renpy.solid
-renpy.blur renpy.blur
-renpy.solid
-renpy.texture
-renpy.geometry renpy.imagedissolve
-renpy.geometry renpy.texture
+renpy.ftl
 renpy.dissolve renpy.dissolve
-renpy.alpha renpy.texture
+renpy.dissolve renpy.geometry
+renpy.alpha renpy.geometry renpy.texture
+renpy.geometry renpy.texture
 renpy.imagedissolve renpy.imagedissolve
+renpy.geometry renpy.matrixcolor renpy.texture
+renpy.texture
+renpy.blur renpy.blur
+renpy.alpha renpy.texture
+renpy.geometry renpy.imagedissolve
+renpy.geometry renpy.solid
+renpy.blur renpy.geometry
+renpy.solid

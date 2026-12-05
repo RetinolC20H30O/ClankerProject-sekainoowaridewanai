@@ -352,31 +352,37 @@ style navigation_button_text:
 
 screen main_menu():
 
-    ## This ensures that any other menu screen is replaced.
     tag menu
 
     add gui.main_menu_background
 
-    ## This empty frame darkens the main menu.
-    frame:
-        style "main_menu_frame"
-
-    ## The use statement includes another screen inside this one. The actual
-    ## contents of the main menu are in the navigation screen.
-    use navigation
-
+    # Title at the top middle
     if gui.show_name:
+        text "[config.name!t]":
+            style "main_menu_title"
+            xalign 0.5
+            yalign 0.12
+            text_align 0.5
 
-        vbox:
-            style "main_menu_vbox"
+    # Buttons in the center
+    vbox:
+        style_prefix "mm_nav"
+        xalign 0.5
+        yalign 0.6
+        spacing gui.navigation_spacing
 
-            text "[config.name!t]":
-                style "main_menu_title"
+        textbutton _("Start") action Start()
+        textbutton _("Load") action ShowMenu("load")
+        textbutton _("Preferences") action ShowMenu("preferences")
+        textbutton _("About") action ShowMenu("about")
 
-            text "[config.version]":
-                style "main_menu_version"
+        if renpy.variant("pc") or renpy.variant("web"):
+            textbutton _("Quit") action Quit(confirm=not main_menu)
 
-
+style mm_nav_button is navigation_button
+style mm_nav_button_text is navigation_button_text:
+    xalign 0.5
+    text_align 0.5
 style main_menu_frame is empty
 style main_menu_vbox is vbox
 style main_menu_text is gui_text

@@ -2,17 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/script.rpy", line 78: end of line expected.
-    scene bg_wtf.jpg
-                ^
-
-File "game/script.rpy", line 92: end of line expected.
-    scene train_2.jpg
-                 ^
-
-File "game/script.rpy", line 136: end of line expected.
-    scene ruincitycolor.jpg with blinds
-                       ^
+File "game/screens.rpy", line 382: expected statement.
+    vbox:
+        ^
 
 Ren'Py Version: Ren'Py 8.5.3.26051504
-Sat Dec  5 22:54:20 2026
+Sat Dec  5 23:11:47 2026
