@@ -141,6 +141,13 @@ label start:
     "How did this happen?"
     "Who did this?"
     "I have so many questions"
-    # This ends the game.
+    ai "Master, look out!!"
+    "!!"
+    play music "audio/satou_maintheme.ogg" fadein 0.5
+    with fade
+    call battle ("Enemy A", 200, 40)
+    if _return == "0" :
+        jump game_over
+    "phew.."
+    return #end
 
-    return

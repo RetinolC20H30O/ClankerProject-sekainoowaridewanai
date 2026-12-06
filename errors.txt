@@ -2,9 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/screens.rpy", line 382: expected statement.
-    vbox:
-        ^
+File "game/script.rpy", line 150: end of line expected.
+    jump game_over with dissolve
+                   ^
 
 Ren'Py Version: Ren'Py 8.5.3.26051504
-Sat Dec  5 23:11:47 2026
+Sun Dec  6 16:24:35 2026

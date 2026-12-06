@@ -1,32 +1,18 @@
-2026-12-05 16:14:21 UTC
+2026-12-06 09:24:34 UTC
 Linux-6.18.63-3-MANJARO-x86_64-with-glibc2.44
 Ren'Py 8.5.3.26051504
 
-Early init took 66 ms
-Loading error handling took 22 ms
-Loading script took 244 ms
-Loading save slot metadata took 33 ms
+Early init took 59 ms
+Loading error handling took 43 ms
+Loading script took 959 ms
+Loading save slot metadata took 26 ms
 Loading persistent took 0 ms
-Running init code took 45 ms
-Loading analysis data took 12 ms
-Analyze and compile ATL took 2 ms
-Reloading save slot metadata took 6 ms
-Backing up script files to '/home/vitamina/.renpy/backups/ProjectSekainowaridewanai':
-Dump and make backups took 51 ms
-Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 46 ms
+
+File "game/script.rpy", line 150: end of line expected.
+    jump game_over with dissolve
+                   ^
 DPI scale factor: 1.000000
-Creating interface object took 0 ms
-Init translation took 0 ms
-Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 17 ms
-Save screen analysis took 16 ms
-Save pyanalysis took 4 ms
-Save bytecode took 29 ms
-Running _start took 1 ms
-Interface start took 382 ms
+Interface start took 210 ms
 
 Initializing gl2 renderer:
 primary display bounds: (0, 0, 1920, 1080)
