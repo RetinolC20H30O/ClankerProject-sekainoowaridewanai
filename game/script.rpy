@@ -145,7 +145,7 @@ label start:
     "!!"
     play music "audio/satou_maintheme.ogg" fadein 0.5
     with fade
-    call battle ("Enemy A", 200, 40)
+    call battle ("Enemy A", 20, 4)
     if _return == "0" :
         jump game_over
     "phew.."

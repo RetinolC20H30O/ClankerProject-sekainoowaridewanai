@@ -22,9 +22,9 @@ label .start_fight:
 
     while player_hp > 0 and enemy_hp > 0:
         #player
+        $ config.rollback_enabled = False  
         menu:
             "What will you do?"
-
             "Normal Attack (5 dmg)":
                 $ enemy_hp = max(0, enemy_hp - 5)
                 "[enemy_name] took 5 damage"
@@ -36,6 +36,7 @@ label .start_fight:
         #check for win
         if enemy_hp <= 0:
             hide screen battle_hud
+            $ config.rollback_enabled = True  
             "BATTLE FINISH"
             return
 
@@ -53,6 +54,7 @@ label .start_fight:
     if _return == "retry":
         jump .start_fight
 
+    $ config.rollback_enabled = True
     return "0"
 
 screen hud_panel(num, name, hp, max_hp, xpos):

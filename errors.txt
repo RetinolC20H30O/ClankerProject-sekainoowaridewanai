@@ -2,9 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/script.rpy", line 150: end of line expected.
-    jump game_over with dissolve
-                   ^
+File "game/combat.rpy", line 27: expected menuitem
+    $ config.rollback_enabled = False
+    ^
 
 Ren'Py Version: Ren'Py 8.5.3.26051504
-Sun Dec  6 16:24:35 2026
+Mon Dec  7 19:19:39 2026
