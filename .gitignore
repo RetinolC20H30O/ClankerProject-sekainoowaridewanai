@@ -9,3 +9,8 @@ traceback.txt
 *.rpymc
 cache/
 saves/
+log.txt
+game/cache/
+game/saves/
+*.rpyc
+*.rpyb
