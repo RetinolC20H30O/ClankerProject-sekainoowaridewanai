@@ -54,7 +54,7 @@ label start:
     call chapter_card("Prologue", "One Year Before")
 #prolouge
     scene black with fade
-    "In this era, artificial intelligence is a highly profitable section in the startup world."
+    "During this era, artificial intelligence is a highly profitable section in the startup world."
     "All the new companies around the world are developing their own artificial intelligence."
     "{cps=25}So I, an independent developer, tried developing the most advanced artificial intelligence in the world."
     scene proj with fade
@@ -112,7 +112,7 @@ label start:
     "A taxi stopped infront of the station."
     mc "Look, a cab! Perfect!"
     "I open the door to the cab."
-    mc "Baguette, please,"
+    mc "Baguette city center, please,"
     stop music fadeout 0.5
     "The driver went silent."
     car "Sorry kid, I can't go there. Place is closed."
@@ -149,5 +149,21 @@ label start:
     if _return == "0" :
         jump game_over
     "phew.."
+    stop music fadeout 0.5
+    ai "What was that? What just happend?"
+    mc "I was gonna ask the same thing."
+    mc "Seems like the animals here are mutated."
+    "But, what could be the reason for it?"
+    "oh boy..."
+    ai "We should explore this place for any clues on what happened."
+    scene ruinroom with blinds
+    "We should see some clues here"
+    #find paper minigame
+    "Found it!"
+    ai "What does it say?"
+    "{i}##$%#%# Attacked, Evacuate. Evacuate.{/i}"
+    mc "Something attacked the place, but it's unreadable."
+    ai "AAAAAAa" #hbr effect
+    #combat 2 have ai be companion
     return #end
 
