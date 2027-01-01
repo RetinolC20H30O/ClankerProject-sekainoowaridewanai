@@ -146,8 +146,6 @@ label start:
     play music "audio/satou_maintheme.ogg" fadein 0.5
     with fade
     call battle ("Enemy A", 20, 4)
-    if _return == "0" :
-        jump game_over
     "phew.."
     stop music fadeout 0.5
     ai "What was that? What just happend?"
@@ -161,9 +159,12 @@ label start:
     #find paper minigame
     "Found it!"
     ai "What does it say?"
-    "{i}##$%#%# Attacked, Evacuate. Evacuate.{/i}"
+    "{i}##$# Attacked, Evacuate. Evacuate.{/i}"
     mc "Something attacked the place, but it's unreadable."
     ai "AAAAAAa" #hbr effect
     #combat 2 have ai be companion
+    $ party.append(inori)
+    call battle ("Who", 35, 5)
+    mc "Since when can you fight?"
     return #end
 

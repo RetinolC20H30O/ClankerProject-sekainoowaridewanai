@@ -1,72 +1,81 @@
-default player_hp = 30
-default player_max_hp = 30
+default enemy_name = "Enemy"
 default enemy_hp = 20
 default enemy_max_hp = 20
-default enemy_name = "Foe"
+default enemy_dmg = 4
 
-define slash = CropMove(0.1, "wiperight")
+init python:
+    import store
 
-label battle(name, hp, dmg):
+    # ---- every skill in the game lives here ----
+    SKILLS = {
+        "normal":   {"name": "Normal Attack",        "kind": "damage",   "power": 5,  "hp_cost": 0, "desc": "5 dmg"},
+        "heavy":    {"name": "Heavy Attack",         "kind": "damage",   "power": 7,  "hp_cost": 1, "desc": "7 dmg, costs 1 HP"},
+        "inori_heavy": {"name": "Heavy Attack",         "kind": "damage",   "power": 10, "hp_cost": 0, "desc": "10 dmg"},
+        "define":   {"name": "Magical Girl Define!", "kind": "heal_all", "power": 5,  "hp_cost": 0, "desc": "+5 HP to all party members"},
+    }
 
-    # load this enemy's stats
-    $ enemy_name = name
-    $ enemy_max_hp = hp
-    $ enemy_hp = hp
-    $ enemy_dmg = dmg
+    class Fighter:
+        def __init__(self, name, max_hp, skills):
+            self.name = name
+            self.max_hp = max_hp
+            self.hp = max_hp
+            self.skills = skills
 
-label .start_fight:
-    $ player_hp = player_max_hp
-    $ enemy_hp = enemy_max_hp
-    show screen battle_hud
-    "An enemy appeared"
+        @property
+        def alive(self):
+            return self.hp > 0
 
-    while player_hp > 0 and enemy_hp > 0:
-        #player
-        $ config.rollback_enabled = False  
-        menu:
-            "What will you do?"
-            "Normal Attack (5 dmg)":
-                $ enemy_hp = max(0, enemy_hp - 5)
-                "[enemy_name] took 5 damage"
+        def menu_items(self):
+            items = [("What will %s do?" % self.name, None)]   # None = caption
+            for skill_id in self.skills:
+                s = SKILLS[skill_id]
+                if s["hp_cost"] and self.hp <= s["hp_cost"]:
+                    continue    # can't afford it
+                if s["kind"] == "heal_all" and not any(m.hp < m.max_hp for m in store.party if m.alive):
+                    continue    # nobody needs healing
+                items.append(("%s (%s)" % (s["name"], s["desc"]), skill_id))
+            return items
 
-            "Heavy Attack (7 dmg, costs 1 HP)" if player_hp > 1:
-                $ enemy_hp = max(0, enemy_hp - 7)
-                $ player_hp -= 1
-                "[enemy_name] took 7 damage"
-        #check for win
-        if enemy_hp <= 0:
-            hide screen battle_hud
-            $ config.rollback_enabled = True  
-            "BATTLE FINISH"
-            return
+    def use_skill(user, skill_id):
+        s = SKILLS[skill_id]
+        user.hp = max(0, user.hp - s["hp_cost"])
 
-        #foe
-        pause 0.2
-        $ player_hp = max(0, player_hp - enemy_dmg)
-        "[enemy_name] attacks. You take [enemy_dmg] damage."
+        if s["kind"] == "damage":
+            store.enemy_hp = max(0, store.enemy_hp - s["power"])
+            msg = "%s uses %s! %s takes %d damage." % (user.name, s["name"], store.enemy_name, s["power"])
 
-    # loop ended, so the player's HP hit 0
-    hide screen battle_hud
-    "Well... that apple was bad..."
+        elif s["kind"] == "heal_all":
+            for m in store.party:
+                if m.alive:
+                    m.hp = min(m.max_hp, m.hp + s["power"])
+            msg = "%s uses %s! The whole party recovers %d HP." % (user.name, s["name"], s["power"])
 
-    call screen game_over
+        if s["hp_cost"]:
+            msg += " %s loses %d HP." % (user.name, s["hp_cost"])
+        return msg
 
-    if _return == "retry":
-        jump .start_fight
+    def heal_party():
+        for m in store.party:
+            m.hp = m.max_hp
 
-    $ config.rollback_enabled = True
-    return "0"
+# ---- the fighters ----
+default mc_fighter = Fighter("Player", 30, ["normal", "heavy"])
+default inori = Fighter("Inori", 35, ["define", "inori_heavy"])
 
-screen hud_panel(num, name, hp, max_hp, xpos):
+# the ACTIVE party (order = turn order, first = leader)
+default party = [mc_fighter]
+
+#  SCREENS
+screen hud_panel(num, name, hp, max_hp, xpos, ypos=0.04):
 
     frame:
         xalign xpos
-        yalign 0.04
-        background Solid("#7fe8e0")
+        yalign ypos
+        background Solid("#7fe8e0")        # thin cyan border
         padding (2, 2)
 
         frame:
-            background Solid("#0a1a22cc")
+            background Solid("#0a1a22cc")  # dark translucent fill
             padding (14, 8)
 
             vbox:
@@ -88,8 +97,10 @@ screen hud_panel(num, name, hp, max_hp, xpos):
 
 
 screen battle_hud():
-    use hud_panel("1", "Player", player_hp, player_max_hp, 0.02)
-    use hud_panel("1", enemy_name, enemy_hp, enemy_max_hp, 0.98)
+    for i, member in enumerate(party):
+        use hud_panel(str(i + 1), member.name, member.hp, member.max_hp, 0.02, 0.04 + i * 0.14)
+
+    use hud_panel("", enemy_name, enemy_hp, enemy_max_hp, 0.98, 0.04)
 
 screen game_over():
     modal True
@@ -120,3 +131,77 @@ screen game_over():
             padding (16, 10)
             text_xalign 0.5
             xalign 0.5 
+
+#  BATTLE
+label battle(name, hp, dmg):
+
+    $ enemy_name = name
+    $ enemy_max_hp = hp
+    $ enemy_dmg = dmg
+
+label .start_fight:
+
+    $ enemy_hp = enemy_max_hp
+
+    show screen battle_hud
+    "[enemy_name] appears!"
+
+    while True:
+
+        # ---------- PARTY'S TURNS ----------
+        $ turn_index = 0
+        while turn_index < len(party):
+            $ current_member = party[turn_index]
+
+            if current_member.alive:
+                call party_turn(current_member)
+
+                if enemy_hp <= 0:
+                    jump .win
+
+            $ turn_index += 1
+
+        # ---------- ENEMY'S TURN ----------
+        $ victim = renpy.random.choice([m for m in party if m.alive])
+        $ victim.hp = max(0, victim.hp - enemy_dmg)
+        "[enemy_name] attacks [victim.name]! [enemy_dmg] damage."
+
+        if not victim.alive:
+            "[victim.name] is down!"
+
+        # you lose when the leader (first in the party) falls
+        if not party[0].alive:
+            jump .lose
+
+label .win:
+
+    hide screen battle_hud
+    "[enemy_name] was defeated"
+    $ config.rollback_enabled = True
+    return "win"
+
+label .lose:
+
+    hide screen battle_hud
+    "[party[0].name] has gotten an apple that's bad"
+
+    call screen game_over with fade
+
+    if _return == "retry":
+        $ heal_party()
+        jump .start_fight
+
+    $ config.rollback_enabled = True
+    return "lose"
+
+
+# one member's turn
+label party_turn(member):
+
+    $ config.rollback_enabled = False
+
+    $ action = renpy.display_menu(member.menu_items())
+    $ result = use_skill(member, action)
+    "[result]"
+
+    return
